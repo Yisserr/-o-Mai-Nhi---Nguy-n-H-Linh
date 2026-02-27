@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ đồ tư duy Kinh tế Pháp luật </title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .animate-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 p-4 md:p-8 font-sans">
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-2 leading-tight">
+                Quyền và nghĩa vụ của công dân trong<br>
+                Bảo vệ di sản văn hoá - Môi trường & Tài nguyên thiên nhiên
+            </h1>
+            <p class="text-slate-500 italic">Đào Mai Nhi - Nguyễn Hà Linh</p>
+            <div class="h-1 w-20 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+        </header>
+
+        <div id="mindmap-container" class="space-y-4">
+            <!-- Content will be injected by JavaScript -->
+        </div>
+
+        <footer class="mt-12 text-center text-slate-400 text-sm">
+            Nhấp vào các mục để mở rộng hoặc thu gọn thông tin
+        </footer>
+    </div>
+
+    <script>
+        const data = [
+            {
+                title: "1. Bảo vệ Di sản Văn hóa",
+                icon: "book",
+                color: { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-600', dot: 'bg-amber-500', subBg: 'bg-amber-100' },
+                isOpen: true,
+                sections: [
+                    {
+                        label: "Quyền của công dân",
+                        items: [
+                            "Hưởng thụ và tiếp cận các giá trị di sản",
+                            "Tham quan, nghiên cứu di sản văn hoá",
+                            "Khiếu nại, tố cáo hành vi vi phạm pháp luật",
+                            "Thực hiện các biện pháp bảo vệ và phát huy giá trị"
+                        ]
+                    },
+                    {
+                        label: "Nghĩa vụ của công dân",
+                        items: [
+                            "Chấp hành quy định Hiến pháp và pháp luật",
+                            "Tôn trọng, bảo vệ và giữ gìn di sản",
+                            "Thông báo/Giao nộp di vật, cổ vật, bảo vật tìm được"
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "2. Bảo vệ Môi trường & Tài nguyên",
+                icon: "leaf",
+                color: { bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-600', dot: 'bg-emerald-500', subBg: 'bg-emerald-100' },
+                sections: [
+                    {
+                        label: "Quyền của công dân",
+                        items: [
+                            "Sống trong môi trường trong lành, không ô nhiễm",
+                            "Khai thác, sử dụng tài nguyên theo quy định",
+                            "Tiếp cận thông tin về môi trường/tài nguyên",
+                            "Tham gia bảo vệ và khiếu nại, tố cáo vi phạm"
+                        ]
+                    },
+                    {
+                        label: "Nghĩa vụ của công dân",
+                        items: [
+                            "Tuân theo quy định pháp luật về môi trường",
+                            "Tôn trọng quyền môi trường của người khác",
+                            "Bồi thường thiệt hại và xử lý sự cố nếu gây ra"
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "3. Tác hại & Hậu quả vi phạm",
+                icon: "shield-alert",
+                color: { bg: 'bg-rose-50', border: 'border-rose-200', text: 'text-rose-600', dot: 'bg-rose-500', subBg: 'bg-rose-100' },
+                isGrid: true,
+                sections: [
+                    {
+                        label: "Hậu quả Di sản",
+                        items: ["Làm hư hỏng, mất giá trị lịch sử", "Mất bản sắc dân tộc, truyền thống", "Chảy máu cổ vật ra nước ngoài"]
+                    },
+                    {
+                        label: "Hậu quả Môi trường",
+                        items: ["Biến đổi khí hậu, thiên tai cực đoan", "Gây bệnh tật cho con người", "Mất cân bằng sinh thái, cạn kiệt tài nguyên"]
+                    }
+                ]
+            },
+            {
+                title: "4. Tình huống & Phân tích",
+                icon: "lightbulb",
+                color: { bg: 'bg-indigo-50', border: 'border-indigo-200', text: 'text-indigo-600', dot: 'bg-indigo-500', subBg: 'bg-indigo-100' },
+                isSpecial: true
+            }
+        ];
+
+        function renderMindMap() {
+            const container = document.getElementById('mindmap-container');
+            container.innerHTML = '';
+
+            data.forEach((node, index) => {
+                const nodeEl = document.createElement('div');
+                nodeEl.className = 'mb-4 w-full max-w-2xl mx-auto';
+                
+                const buttonClass = node.isOpen 
+                    ? `${node.color.bg} ${node.color.border} shadow-lg` 
+                    : 'bg-white border-gray-100 hover:border-gray-300 shadow-sm';
+
+                nodeEl.innerHTML = `
+                    <button onclick="toggleNode(${index})" class="w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all duration-300 ${buttonClass}">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2 rounded-lg ${node.isOpen ? 'bg-white' : node.color.bg}">
+                                <i data-lucide="${node.icon}" class="${node.color.text}"></i>
+                            </div>
+                            <span class="font-bold text-lg ${node.isOpen ? node.color.text : 'text-gray-700'}">${node.title}</span>
+                        </div>
+                        <i data-lucide="${node.isOpen ? 'chevron-down' : 'chevron-right'}" class="${node.isOpen ? node.color.text : 'text-gray-400'}"></i>
+                    </button>
+                    <div id="content-${index}" class="${node.isOpen ? '' : 'hidden'} mt-2 ml-6 pl-6 border-l-2 border-dashed border-gray-200 animate-in">
+                        ${renderContent(node)}
+                    </div>
+                `;
+                container.appendChild(nodeEl);
+            });
+            lucide.createIcons();
+        }
+
+        function renderContent(node) {
+            if (node.isSpecial) {
+                return `
+                    <div class="p-4 bg-white rounded-xl border border-indigo-100 shadow-sm">
+                        <div class="flex items-center gap-2 mb-2 text-indigo-700 font-bold">
+                            <i data-lucide="info" size="18"></i>
+                            <span>Ví dụ: Xây nhà xâm phạm di tích & xả rác</span>
+                        </div>
+                        <p class="text-gray-600 italic text-sm mb-4 border-l-4 border-indigo-200 pl-3">
+                            "Ông A tự ý đào lấp sân đền cổ làm lối đi và đổ rác thải xuống sông."
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex gap-2 text-sm">
+                                <i data-lucide="alert-triangle" class="text-red-500 shrink-0" size="18"></i>
+                                <span><b>Vi phạm:</b> Xâm hại di sản & gây ô nhiễm nguồn nước công cộng.</span>
+                            </div>
+                            <div class="flex gap-2 text-sm">
+                                <i data-lucide="scale" class="text-blue-500 shrink-0" size="18"></i>
+                                <span><b>Đánh giá:</b> Ý thức kém, ngộ nhận về quyền sở hữu đất đai. Cần bị xử phạt.</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const sectionsHtml = node.sections.map(s => `
+                <div class="mb-4">
+                    <div class="inline-block px-3 py-1 rounded-full text-sm font-semibold mb-2 ${node.color.subBg} ${node.color.text}">${s.label}</div>
+                    <ul class="space-y-2">
+                        ${s.items.map(item => `
+                            <li class="flex items-start gap-2 text-gray-600 bg-white p-2 rounded-lg border border-gray-50 shadow-sm">
+                                <div class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${node.color.dot}"></div>
+                                <span>${item}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            return node.isGrid ? `<div class="grid md:grid-cols-2 gap-4">${sectionsHtml}</div>` : sectionsHtml;
+        }
+
+        function toggleNode(index) {
+            data[index].isOpen = !data[index].isOpen;
+            renderMindMap();
+        }
+
+        // Initial render
+        renderMindMap();
+    </script>
+</body>
+</html>
